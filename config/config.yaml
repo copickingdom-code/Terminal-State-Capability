@@ -1,0 +1,82 @@
+# Par overwrite
+force_overwrite_pars: true
+
+
+# Global configuration
+random_seed: 20
+
+# Paths
+data_root: "./data"
+outputs_root: "./outputs"
+
+
+
+# 仅保证 val/test 的车辆存在；不要把 cal 加进 presence 目标
+enforce_vehicle_presence_splits: ['val','test']
+min_vehicle_presence_per_split: 1
+require_pos_and_neg_per_vehicle: false  # presence 时不强求正负样本同在，避免大搬家
+
+
+
+# Binning
+mu_bins: [0.2, 0.4, 0.65, 1.0]
+v0_bins_kmh: [0.0, 45.0, 90.0, 120.0]
+
+# Windows & horizons
+slice_window_s: 0.1
+slice_stride_s: 0.1
+horizons_s: [0.2, 0.4, 0.8, 1.2]
+
+# Route-B tolerances
+vmin_mps: 2.0
+gamma_r_quantile: 0.80   # per-vehicle or per-vehicle×mu-bin
+eta_L: 0.3
+lambda_LTR: 0.8
+consecutive_frames_K: 2
+
+labels_use_saved_gamma: true        # 第二次打标优先复用第一次保存的 γ_r
+gamma_r_clip_lo: 0.5                # γ_r 下界（防过小）
+gamma_r_clip_hi: 2.0                # γ_r 上界（防过大）
+
+# Feature construction
+stats: [mean, std, min, max, p50, p90, p99, rms]
+signals:
+  vx_cols: ["Vx_SM", "Speed (m/s)"]
+  vy_cols: ["Vy_SM"]
+  ax_cols: ["Long Accel (m/s^2)"]
+  ay_cols: ["Lat Accel (m/s^2)"]
+  yaw_rate_cols: ["Yaw Rate (deg/s)"]
+  yaw_deg_cols: ["Yaw (deg)"]
+  roll_cols: ["Roll"]
+  pitch_cols: ["Pitch"]
+  steer_deg_cols: ["Steer Angle (deg)"]
+  beta_cols: []  # often unavailable; model handles missing
+
+# Monotone model
+xgb:
+  learning_rate: 0.05
+  max_depth: 6
+  n_estimators: 1200
+  subsample: 0.8
+  colsample_bytree: 0.9
+  reg_lambda: 1.0
+  early_stopping_rounds: 200
+  monotone_constraints:  # will be built dynamically; placeholders here
+    mu: -1   # hazard nonincreasing in mu
+    v0_kmh: 1   # hazard nondecreasing in v0
+# Calibration
+alpha_list: [0.01, 0.05]
+grouping: ["global", "vehicle", "vehicle_mu_v0"]
+
+# Low support
+n_min_group: 300
+
+# Plan→Terminal
+plan_dt_s: 0.02
+max_tandelta_rad: 0.6   # clamp tan(delta)
+friction_model: "circle" # circle or ellipse
+
+
+nmin_cell: 200        # 可调：细粒度 cell 的最小 Cal 负样本量
+nmin_vehicle: 2000    # 可调：车辆层的最小 Cal 负样本量（可设 0 关闭车层回退）
+bins_right: true      # 如果 bins.json 不存在才使用

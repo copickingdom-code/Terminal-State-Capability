@@ -1,0 +1,53 @@
+vehicles:
+  vehicle_1:
+    name: C-Class, Hatchback
+    L: 2.58
+    t: 1.54
+    h: 0.54
+    s_r: 18.474224281503105
+    par_file: C-Class, Hatchback.par
+    source:
+      L: parsed
+      t_front: parsed
+      t: parsed
+      h: parsed
+      s_r: parsed
+    t_front: 1.54
+  vehicle_2:
+    name: B-Class, Hatchback
+    L: 2.6
+    t: 1.48
+    h: 0.54
+    s_r: 16.3822058496473
+    par_file: B-Class, Hatchback.par
+    source:
+      L: parsed
+      t_front: parsed
+      t: parsed
+      h: parsed
+      s_r: parsed
+    t_front: 1.48
+  vehicle_3:
+    name: European Van
+    L: 3.0
+    t: 1.695
+    h: 0.71
+    s_r: 19.708461689006448
+    par_file: European Van.par
+    source:
+      L: parsed
+      t_front: parsed
+      t: parsed
+      h: parsed
+      s_r: parsed
+    t_front: 1.695
+units:
+  L: m
+  t: m
+  t_front: m
+  t_rear: m
+  h: m
+  s_r: '-'
+unit_version: 1
+stats:
+  wheelbase_median_L0_m: 2.7266666666666666

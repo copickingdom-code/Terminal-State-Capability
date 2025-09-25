@@ -1,0 +1,39 @@
+# 让 Git 识别文本并统一归一化到 LF 存库
+*           text=auto
+
+# 代码与配置：统一 LF
+*.py        text eol=lf
+*.ipynb     text eol=lf
+*.json      text eol=lf
+*.yml       text eol=lf
+*.yaml      text eol=lf
+*.toml      text eol=lf
+*.md        text eol=lf
+*.txt       text eol=lf
+*.tex       text eol=lf
+*.bib       text eol=lf
+*.csv       text eol=lf
+*.tsv       text eol=lf
+*.cfg       text eol=lf
+*.ini       text eol=lf
+
+# 脚本：Shell/Makefile 在 Linux 跑，必须 LF
+*.sh        text eol=lf
+Makefile    text eol=lf
+
+# Windows 脚本：保留 CRLF
+*.bat       text eol=crlf
+*.cmd       text eol=crlf
+*.ps1       text eol=crlf
+
+# 二进制：不做转行处理
+*.png       binary
+*.jpg       binary
+*.jpeg      binary
+*.gif       binary
+*.pdf       binary
+*.zip       binary
+*.7z        binary
+*.gz        binary
+*.bz2       binary
+*.mp4       binary

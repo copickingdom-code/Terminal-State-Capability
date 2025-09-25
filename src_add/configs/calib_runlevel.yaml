@@ -1,0 +1,10 @@
+
+# Sample config for run-level calibration and gating
+alpha_run: [0.01, 0.05]
+group: vehicle_mu_v0
+mu_bins: [0.2, 0.4, 0.65, 1.0]
+v0_bins_kmh: [0, 45, 90, 120]
+nmin: 300
+hierarchy: ["vehicle_mu_v0", "vehicle", "global"]
+smooth_across_mu: true
+hazard_col: "hazard_tau_0.8s"
